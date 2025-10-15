@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- ADD THIS ENUM DEFINITION AT THE TOP ---
+enum SplitType {
+  EQUAL
+  EXACT
+  PERCENTAGE
+}
+
+model User {
+  id        String    @id
+  name      String
+  email     String?   @unique
+  createdAt DateTime  @default(now())
+  
+  // Relations
+  groups    GroupMember[]
+  paidExpenses Expense[]   @relation("PaidBy")
+  debts     ExpenseParticipant[]
+}
+
+// --- ADD THE NEW ACTIVITY MODEL ---
+model Activity {
+  id        String   @id @default(uuid())
+  groupId   String
+  text      String
+  createdAt DateTime @default(now())
+
+  // Relation to Group
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+}
+
+model Group {
+  id        String    @id @default(uuid())
+  groupName String
+  createdAt DateTime  @default(now())
+  
+  // Relations
+  members   GroupMember[]
+  expenses  Expense[]
+  // --- ADD THE NEW RELATION TO ACTIVITY ---
+  activity  Activity[]
+}
+
+model GroupMember {
+  userId  String
+  groupId String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group   Group  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([userId, groupId])
+}
+
+model Expense {
+  id          String   @id @default(uuid())
+  groupId     String
+  description String
+  amount      Int // Store amount in cents
+  paidByUserId String
+  date        DateTime @default(now())
+
+  // --- ADD THE NEW SPLITTYPE FIELD ---
+  splitType   SplitType @default(EQUAL)
+
+  // Relations
+  group       Group                @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  paidBy      User                 @relation("PaidBy", fields: [paidByUserId], references: [id])
+  participants ExpenseParticipant[]
+}
+
+model ExpenseParticipant {
+  id        String  @id @default(uuid())
+  expenseId String
+  userId    String
+  share     Int     // The share amount for this user in cents
+
+  // Relations
+  expense   Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade) // Added onDelete Cascade
+
+  @@unique([expenseId, userId])
+}
