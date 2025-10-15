@@ -30,7 +30,7 @@ export default function GroupList({ initialGroups, userName, overallBalance }: G
       />
 
       {/* Render the new OverallBalanceCard at the top */}
-      <div className="mb-8">
+      <div className="mb-8 pt-6">
         <OverallBalanceCard balance={overallBalance} />
       </div>
 
@@ -49,7 +49,7 @@ export default function GroupList({ initialGroups, userName, overallBalance }: G
       </div>
 
       {groups.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="  grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {groups.map(group => (
             <GroupCard key={group.id} group={group} />
           ))}

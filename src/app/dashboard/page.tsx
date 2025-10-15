@@ -79,9 +79,9 @@ export default async function DashboardPage() {
   const user = await prisma.user.findUnique({ where: { id: userId } });
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-100">
       <Header />
-      <main className="py-10">
+      <main className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Pass the calculated balance and group data to the client component */}
           <GroupList 

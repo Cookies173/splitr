@@ -22,7 +22,7 @@ export default function GroupCard({ group }: GroupCardProps) {
           </span>
         </div>
         <p className="text-sm text-gray-400 mt-2">
-          Created on {new Date(group.createdAt).toLocaleDateString()}
+          Created on {new Date(group.createdAt).toISOString().split("T")[0]}
         </p>
       </div>
     </Link>

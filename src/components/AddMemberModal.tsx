@@ -111,7 +111,7 @@ export default function AddMemberModal({ isOpen, onClose, onMemberAdded, groupId
             </Dialog.Title>
             <div className="mt-4">
               <div className="relative">
-                <input type="text" value={query} onChange={e => { setQuery(e.target.value); setSelectedUser(null); }} placeholder="Search by name..." className="w-full rounded-md border-gray-300 shadow-sm pl-10 focus:ring-indigo-500 focus:border-indigo-500" />
+                <input type="text" value={query} onChange={e => { setQuery(e.target.value); setSelectedUser(null); }} placeholder="Search by name..." className="w-full rounded-md text-gray-900 border-gray-300 shadow-sm pl-10 focus:ring-indigo-500 focus:border-indigo-500" />
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   {isSearching ? <Loader2 className="animate-spin text-gray-400" size={20} /> : <Search className="text-gray-400" size={20} />}
                 </div>

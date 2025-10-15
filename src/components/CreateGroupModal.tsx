@@ -3,7 +3,7 @@
 import { useState, Fragment } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import { X } from 'lucide-react';
-import { GroupWithCounts } from '../app/dashboard/page';
+import { GroupWithCounts } from '../app/lib/types';
 
 interface CreateGroupModalProps {
   isOpen: boolean;
@@ -80,7 +80,7 @@ export default function CreateGroupModal({ isOpen, onClose, onGroupCreated }: Cr
                       type="text"
                       value={groupName}
                       onChange={(e) => setGroupName(e.target.value)}
-                      className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                      className="mt-1 block w-full px-3 py-2 border text-gray-900 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
                       placeholder="e.g., Weekend Trip"
                       required
                     />

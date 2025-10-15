@@ -63,7 +63,7 @@ export default async function GroupPage({ params }: { params: { groupId: string 
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      <main className="py-10">
+      <main className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* We pass the complete 'group' object, which now includes the 'activity' array, to our client component. */}
           <GroupDashboard initialGroup={group} />
